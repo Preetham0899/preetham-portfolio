@@ -1,38 +1,295 @@
-.App {
-  text-align: center;
+/* -----------------------------
+   GLOBAL STYLING
+------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+body {
+  background: #06060f;
+  color: #e0e0ff;
+  font-family: "Inter", sans-serif;
+}
+
+/* -----------------------------
+   NAVBAR
+------------------------------ */
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 20, 0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1f1f3d;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  background: linear-gradient(90deg, cyan, violet);
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+}
+
+.navbar nav a {
+  margin-left: 24px;
+  font-size: 16px;
+  text-decoration: none;
+  color: #9bbcff;
+  transition: 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: cyan;
+}
+
+/* MOBILE NAVBAR FIX */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 5%;
+  }
+
+  .navbar nav a {
+    margin-left: 12px;
+    font-size: 14px;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* -----------------------------
+   HERO SECTION
+------------------------------ */
+.hero {
+  height: 100vh;
+  padding: 0 6%;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.hero-title {
+  font-size: 52px;
+  font-weight: 700;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.highlight {
+  background: linear-gradient(90deg, cyan, violet);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.typewriter {
+  margin-top: 10px;
+  font-size: 26px;
+  color: #9acbff;
+  font-family: "Fira Code", monospace;
+}
+
+.hero-subtext {
+  margin-top: 18px;
+  font-size: 18px;
+  width: 60%;
+  color: #b3b9e6;
+}
+
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 18px;
+}
+
+/* HERO RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 36px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .typewriter {
+    font-size: 20px;
+  }
+
+  .hero-subtext {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.btn-primary {
+  padding: 12px 28px;
+  font-size: 16px;
+  background: linear-gradient(90deg, #007bff, #5900ff);
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  padding: 12px 28px;
+  font-size: 16px;
+  border: 1px solid #9bbcff;
+  border-radius: 6px;
+  color: #9bbcff;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.btn-secondary:hover {
+  background: rgba(155, 188, 255, 0.15);
+}
+
+/* -----------------------------
+   SECTIONS UNIVERSAL
+------------------------------ */
+.section {
+  padding: 120px 8%;
+}
+
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, cyan, violet);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* MOBILE SECTION FIX */
+@media (max-width: 768px) {
+  .section {
+    padding: 100px 6%;
+  }
+
+  .section h2 {
+    font-size: 26px;
+  }
+}
+
+/* -----------------------------
+   SKILLS GRID
+------------------------------ */
+.skills-grid {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.skill-card {
+  background: #0b0b18;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #242445;
+  text-align: center;
+  color: #cbd3ff;
+  transition: 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: cyan;
+}
+
+/* -----------------------------
+   EXPERIENCE
+------------------------------ */
+.exp-card {
+  background: #0a0a14;
+  padding: 26px;
+  margin-top: 26px;
+  border-radius: 12px;
+  border: 1px solid #1f1f3d;
+  transition: 0.3s ease;
+}
+
+.exp-card:hover {
+  transform: translateY(-4px);
+  border-color: cyan;
+}
+
+.exp-card h3 {
+  font-size: 24px;
+  margin-bottom: 5px;
+  background: linear-gradient(90deg, cyan, violet);
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+}
+
+.exp-period {
+  font-size: 14px;
+  color: #9aa0c6;
+  margin-bottom: 12px;
+}
+
+.exp-card ul {
+  margin-left: 16px;
+}
+
+.exp-card li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  color: #c5ccff;
+}
+
+/* EXPERIENCE MOBILE FIX */
+@media (max-width: 768px) {
+  .exp-card h3 {
+    font-size: 20px;
+  }
+
+  .exp-card {
+    padding: 20px;
+  }
+}
+
+/* -----------------------------
+   CONTACT
+------------------------------ */
+.social-links {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+}
+
+.social-links a {
+  font-size: 18px;
+  color: cyan;
+  transition: 0.3s ease;
+}
+
+.social-links a:hover {
+  opacity: 0.7;
+}
+
+/* MOBILE CONTACT FIX */
+@media (max-width: 768px) {
+  .social-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .social-links a {
+    font-size: 16px;
   }
 }
